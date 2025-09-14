@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>Solar System Explorer</h1>
+            <div class="loading-spinner"></div>
+            <p id="loading-text">Initializing universe...</p>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- 3D Canvas for Three.js -->
+        <canvas id="solar-system-canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <!-- Navigation Controls -->
+            <div id="nav-controls" class="control-panel">
+                <div id="breadcrumb-nav" class="breadcrumb">
+                    <span id="breadcrumb-solar" class="breadcrumb-item active">🌌 Solar System</span>
+                    <span id="breadcrumb-arrow1" class="breadcrumb-arrow hidden"> → </span>
+                    <span id="breadcrumb-planet" class="breadcrumb-item hidden">🪐 Planet</span>
+                    <span id="breadcrumb-arrow2" class="breadcrumb-arrow hidden"> → </span>
+                    <span id="breadcrumb-moon" class="breadcrumb-item hidden">🌙 Moon</span>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button id="reset-view" class="nav-btn">🏠 Home View</button>
+                    <button id="search-btn" class="nav-btn">🔍 Search</button>
+                    <button id="back-btn" class="nav-btn hidden">← Back</button>
+                    <div id="zoom-controls">
+                        <button id="zoom-in" class="zoom-btn">+</button>
+                        <button id="zoom-out" class="zoom-btn">-</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planet Information Panel -->
+            <div id="info-panel" class="hidden">
+                <div class="info-header">
+                    <h2 id="planet-name">Planet Name</h2>
+                    <button id="close-info" class="close-btn">×</button>
+                </div>
+                <div class="info-content">
+                    <div class="habitability-section">
+                        <h3>Human Habitability</h3>
+                        <div class="habitability-score">
+                            <div id="hab-score-bar" class="score-bar">
+                                <div id="hab-score-fill" class="score-fill"></div>
+                            </div>
+                            <span id="hab-score-text">0/10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="planet-stats">
+                        <h3>Planet Statistics</h3>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Distance from Sun:</span>
+                                <span id="distance" class="stat-value">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Diameter:</span>
+                                <span id="diameter" class="stat-value">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Temperature:</span>
+                                <span id="temperature" class="stat-value">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Gravity:</span>
+                                <span id="gravity" class="stat-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="habitability-factors">
+                        <h3>Survival Factors</h3>
+                        <div id="survival-factors">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <div class="explore-section">
+                        <button id="explore-planet-btn" class="explore-btn">
+                            🚀 Explore <span id="explore-planet-name">Planet</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Panel -->
+            <div id="search-panel" class="hidden">
+                <div class="search-header">
+                    <h3>Find a Planet</h3>
+                    <button id="close-search" class="close-btn">×</button>
+                </div>
+                <input type="text" id="search-input" placeholder="Type planet name...">
+                <div id="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div id="instructions" class="info-text">
+            <p>🖱️ Click and drag to rotate • 🔍 Scroll to zoom • 🪐 Click planets to explore</p>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls for camera movement -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Our Game Scripts -->
+    <script src="js/planetData.js"></script>
+    <script src="js/solarSystem.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
